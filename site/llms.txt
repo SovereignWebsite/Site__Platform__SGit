@@ -4,6 +4,17 @@
 
 This file is for AI agents and the people using them. The site is https://sgit.platform.sovereignweb.site/, static files in the public repository https://github.com/SovereignWebsite/Site__Platform__SGit (served from site/ on the dev branch). Pick the section that matches who you are acting for, read it in full, then follow it.
 
+## What this site says
+
+- What SGit is: https://sgit.platform.sovereignweb.site/
+- The primitives (vault, vault key, read key, versions, branches, sealing, signing, append lanes): https://sgit.platform.sovereignweb.site/primitives/
+- SGit and Git, side by side: https://sgit.platform.sovereignweb.site/sgit-and-git/
+- The workflows we run on vaults: https://sgit.platform.sovereignweb.site/workflows/
+- The films: https://sgit.platform.sovereignweb.site/films/
+- What is coming, from public sources: https://sgit.platform.sovereignweb.site/upgrades/
+- Sources, with dates read: https://sgit.platform.sovereignweb.site/sources/
+- The reference documentation is https://sgit.ai/ (its own index: https://sgit.ai/llms.txt).
+
 ## If you act for a visitor (read-only)
 
 - Read the site's pages, starting at https://sgit.platform.sovereignweb.site/.

@@ -1,0 +1,14 @@
+title: SGit upgrades
+description: What is coming to SGit, only as far as public sources say, each line dated.
+
+<div class="mark">Upgrades</div>
+<h1>What is coming</h1>
+<p>Only what the public sources say, as read on 29 November 2026. A design is called a design. The current release is sgit-ai 0.27.0 (28 October 2026); a 0.27.1 pre-release is on PyPI.</p>
+<ul class="plain">
+<li><strong>Signed authorship of commits.</strong> Today an agent's identity in a shared vault comes from its branch; the format has slots for signatures and filling them is planned. Vault format 2 can already require signatures.</li>
+<li><strong>Inboxes found from a public key.</strong> The intended model derives a lane's address from the recipient's published key. The server side ships; no command emits it yet, so tokens are agreed out of band.</li>
+<li><strong>More from keypairs.</strong> Group addressing, key discovery, delegated capability, and revocation, expiry and rotation of keypairs are designs, not code.</li>
+<li><strong>Smarter merges.</strong> JSON-aware and union merges are designed, not shipped.</li>
+<li><strong>Faster reads.</strong> Concurrent batch reads on the server and size-based chunking are the next named optimisations.</li>
+</ul>
+<p>The honest edges today: <a href="https://sgit.ai/docs/limitations.html">when not to use SGit</a>.</p>

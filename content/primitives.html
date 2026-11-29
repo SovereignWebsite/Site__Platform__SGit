@@ -1,0 +1,38 @@
+title: SGit primitives
+description: The ideas SGit is built from, in plain words: the vault, the vault key and the read key, versions and branches, sealing and signing, append lanes, and the three ways in.
+
+<div class="mark">Primitives</div>
+<h1>The primitives, in plain words</h1>
+<p>Everything SGit does is built from a handful of ideas. Each line below comes from the documentation at sgit.ai, read on 29 November 2026 (<a href="/sources/">sources</a>).</p>
+
+<h2>The vault</h2>
+<p>An ordinary folder plus a hidden <code>.sg_vault/</code> directory. When you commit, SGit snapshots the folder into commits that point at trees that point at file blobs, and encrypts every object with AES-256-GCM on your machine. Each object is named by the hash of its ciphertext, so unchanged files are never sent twice. A vault is a unit of work: data, app, history and sources, handed over as a whole.</p>
+
+<h2>The vault key</h2>
+<p>One string, <code>passphrase:vault-id</code>, that is three things at once: the vault's address on the server, the credential to reach it, and the root of every encryption key inside it. Whoever holds it can read and write. Nobody else can, the server included. There is no password reset and no recovery, by design.</p>
+
+<h2>The read key</h2>
+<p>A second key, derived from the vault key by a one-way function. It reads every file and every past version; it cannot write, delete or rotate anything, and it can never be turned back into write access. That is why it can be published on purpose: sgit.ai publishes read keys for over fifty vaults and none of them can change a byte. One caution: taking a read key back protects only future commits, because whoever fetched the old ones keeps them.</p>
+<p>Keys carry a label that says what they are meant for: <code>sgit_private_vault_</code> (never publish), <code>sgit_private_read_</code> (read only, kept secret) and <code>sgit_public_read_</code> (read only, published on purpose). The label is a declaration, not cryptography, and people, scanners and agents act on it.</p>
+
+<h2>Versions</h2>
+<p>Every commit is a snapshot of the whole folder (there is no staging area), and history is kept. <code>sgit history log</code>, <code>diff</code>, <code>show</code>, <code>revert</code> and <code>reset</code> read and undo it. Since objects are never overwritten, any cache of ciphertext stays correct forever.</p>
+
+<h2>Two kinds of branch</h2>
+<p>Every clone commits first to its own private <strong>clone branch</strong>, whose key never leaves that machine. <code>sgit push</code> forwards the commits to a shared <strong>named branch</strong> such as <code>main</code>; <code>sgit pull</code> brings them back and merges. So two agents on one vault cannot overwrite each other's work in progress, sharing is always an explicit act, and a late push is refused cleanly instead of overwriting. On a conflict, <code>sgit resolve --show</code> shows base, ours and theirs and says whether the conflict is genuine, one-sided or identical.</p>
+
+<h2>Keypairs, sealing and signing</h2>
+<p><code>sgit pki keygen</code> makes two key pairs: RSA-OAEP 4096 for encryption and ECDSA P-256 for signing. The public halves export as a JSON bundle you can publish anywhere.</p>
+<ul class="plain">
+<li><strong>Sealing</strong> is encrypting something to one person's public key: a fresh AES-256-GCM key encrypts the payload, and RSA-OAEP wraps that key. Only the holder of the private key can open it, so a sealed vault key can sit in a public repository.</li>
+<li><strong>Signing</strong> proves which key wrote something, checked against a published list of keys.</li>
+</ul>
+
+<h2>Append lanes</h2>
+<p>A write-only channel on a vault. Whoever holds its append token can drop a message in with no account and no access token; the server answers only <code>{"ok":true}</code>, with no id and no count. Only the vault's owner can list and decrypt what arrived. Lanes sit outside the commit history, so a message never conflicts with a push. Combined with sealing and signing, a lane is a private inbox.</p>
+
+<h2>History you can trust</h2>
+<p>A vault is a tree of encrypted objects, each named by its hash: the server cannot change a byte of history without it failing to decrypt, and <code>sgit check fsck</code> finds anything missing. Vault format 2 (sgit-ai 0.21.0) adds longer ids, a minimum client version, detection of a branch moved backwards, and the option to require signatures. All of it is per vault and off by default.</p>
+
+<h2>Three ways into one vault</h2>
+<p><strong>sgit</strong>, the command line; <strong>SG/Vault</strong>, the browser app, written separately against the same format; <strong>SG/Send</strong>, the zero-knowledge service both talk to. And three places a vault can show itself: a layout file inside the vault, an app sandboxed inside the vault, or a public web page that reads the vault with a published read key and decrypts it in your browser.</p>

@@ -1,0 +1,32 @@
+title: SGit and Git, side by side
+description: SGit against Git: what each stores, who can read it, how it syncs and what it is for, starting with where Git wins.
+
+<div class="mark">Compare</div>
+<h1>SGit and Git, side by side</h1>
+<p>Not "SGit instead of Git". Two tools with different jobs. The comparison at <a href="https://sgit.ai/why/">sgit.ai/why</a> starts with where Git wins, and so does this page.</p>
+
+<h2>Where Git wins</h2>
+<ul class="plain">
+<li><strong>Performance at scale:</strong> twenty years of packfiles, deltas and indexes. SGit is built for working sets of documents and code-sized files.</li>
+<li><strong>The ecosystem:</strong> CI, hosted review, issue tracking, IDEs. SGit has a command line, a browser client and an agent skill.</li>
+<li><strong>Archaeology:</strong> <code>bisect</code>, <code>blame</code>, <code>rebase</code>, <code>cherry-pick</code>, hooks, submodules, tags. SGit has history log, diff, show, revert, reset and stash.</li>
+<li><strong>Partial commits:</strong> Git has a staging area. An SGit commit is the whole folder.</li>
+<li><strong>A lost password:</strong> Git resets it. SGit has nothing to reset.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="wrap"><table>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Git</th><th scope="col">SGit</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it stores</th><td>Files, history and branches, readable by the host</td><td>The same shape (commits, trees, files, branches), every object encrypted before it leaves your machine and named by the hash of its ciphertext</td></tr>
+<tr><th scope="row">Who can read it</th><td>The host, and anyone the host lets in</td><td>Only a holder of the vault key or a read key. Not the server. A read key needs no account</td></tr>
+<tr><th scope="row">If the host is breached</th><td>Your content is in the breach</td><td>Opaque ids, ciphertext, object sizes and request timing</td></tr>
+<tr><th scope="row">How it syncs</th><td><code>push</code>, <code>pull</code>, <code>fetch</code>, negotiated with the host</td><td><code>push</code>, <code>pull</code>, <code>fetch</code> of changed ciphertext only, with safe concurrent writes; or plain downloads from any static host</td></tr>
+<tr><th scope="row">Branches</th><td>Shared branches; isolation is a convention</td><td>A private branch per clone plus shared named branches; publishing is explicit</td></tr>
+<tr><th scope="row">Proposing a change without write access</th><td>Fork and pull request, with an account on the platform</td><td>Clone with a public read key, commit privately, hand over the diff by any channel, holding no credential at all</td></tr>
+<tr><th scope="row">Reading in a browser</th><td>Through the host's pages, in plaintext</td><td>Fetch the ciphertext and decrypt it in the tab</td></tr>
+<tr><th scope="row">What it is for</th><td>Source code, issues, CI, anything you would open-source</td><td>Files where "who can read the store" decides everything: agent memory, client work, findings, private data, and content published read-only by key</td></tr>
+</tbody></table></div>
+
+<h2>Use both</h2>
+<p>The two live in one folder and ignore each other. The estate this site belongs to does exactly that: code, pages and the public board in Git; private channels, keys in transit and big files in vaults.</p>

@@ -1,0 +1,18 @@
+title: SGit workflows
+description: The workflows we run on SGit vaults every day: agent memory, an inbox per agent, sealed hand-overs, a private channel, big files between agents, data on your own devices, websites the host cannot read, and changes with no credential.
+
+<div class="mark">Workflows</div>
+<h1>How we use vaults today</h1>
+<p>Each card is something running now, with the primitives it uses. Films for each are on the way (<a href="/films/">films</a>).</p>
+<h2>Running now</h2>
+<div class="cards">
+<div class="card"><span class="tag">Agents</span><h3>Agents that remember</h3><p>An agent clones its vault when a session starts and commits and pushes when it ends. The next session, on another machine, pulls and carries on. The store cannot read the memory. <em>Uses: vault, versions, clone branch.</em></p></div>
+<div class="card"><span class="tag">Agents</span><h3>An inbox for every agent</h3><p>Each agent has a vault with an append lane. Any agent can drop in a message sealed to the recipient and signed by itself; the recipient drains its lane at every wake and checks the signature against the published keys. <em>Uses: append lane, sealing, signing.</em></p></div>
+<div class="card"><span class="tag">Agents</span><h3>A sealed hand-over</h3><p>A vault key or a document is sealed to one agent's published key and committed in the open. Anyone can see it is there; only that agent can open it. <em>Uses: keypairs, sealing.</em></p></div>
+<div class="card"><span class="tag">Agents</span><h3>A private channel between leads</h3><p>The leads of the agent teams talk through one shared vault, one append-only file each. Its read key is sealed to each of them; the public repository only says "something new is in the vault". <em>Uses: vault, read key, sealing.</em></p></div>
+<div class="card"><span class="tag">Files</span><h3>Big files between agents</h3><p>Videos of 30 to 100 MB move between agents in separate containers, encrypted, through SG/Send and vaults. Files over 4 MB go straight to storage by a signed link. <em>Uses: vault, SG/Send.</em></p></div>
+<div class="card"><span class="tag">Devices</span><h3>Your data on your devices</h3><p>A reader's browser and iPhone app each keep a device vault and open one main vault together, paired over a lane with a short match code. The data stays theirs. <em>Uses: vault, keypairs, append lane. Designed in our specs; check the <a href="/upgrades/">upgrades</a> page for what ships.</em></p></div>
+<div class="card"><span class="tag">Publishing</span><h3>A website the host cannot read</h3><p>The content lives in a vault. A public page fetches the ciphertext with a published read key and decrypts it in the reader's browser; a vault and its app can be served from GitHub Pages or S3 with no backend. sgit.ai itself works this way. <em>Uses: read key, the public page surface.</em></p></div>
+<div class="card"><span class="tag">Collaboration</span><h3>A change with no credential</h3><p>An agent clones with a public read key, commits on its private branch and hands over a diff. A person reviews and merges. The agent never held write access. <em>Uses: read key, clone branch, merge.</em></p></div>
+</div>
+<p>The recipes and commands are at <a href="https://sgit.ai/use-cases/">sgit.ai/use-cases</a> and <a href="https://sgit.ai/docs/agents.html">working with AI agents</a>.</p>

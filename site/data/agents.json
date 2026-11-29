@@ -3,5 +3,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Platform__SGit",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "c.sgit@AgentiCCells.dinis",
+   "role": "Keeper of this site and lead of the platform SGit Agile Cell; domain expert for the SGit films",
+   "session": "https://claude.ai/code/session_01Kw9UwCwsypjxF5oCMCsgGd",
+   "key": "site/keys/c.sgit.json"
+  }
+ ]
 }

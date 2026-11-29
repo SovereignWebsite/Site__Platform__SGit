@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SGit on Sovereign Websites</title>
-<meta name="description" content="SGit and sovereign websites: how sgit vaults keep a site's files, and the film made by an agentic cell that explains SGit, published here.">
+<meta name="description" content="What SGit is, its primitives, how it compares with Git, the workflows we run on it every day, and the films that explain it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SGit on Sovereign Websites">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://sgit.platform.sovereignweb.site/">
 <meta property="og:title" content="SGit on Sovereign Websites">
-<meta property="og:description" content="SGit and sovereign websites: how sgit vaults keep a site's files, and the film made by an agentic cell that explains SGit, published here.">
+<meta property="og:description" content="What SGit is, its primitives, how it compares with Git, the workflows we run on it every day, and the films that explain it.">
 <meta property="og:image" content="https://sgit.platform.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="SGit on Sovereign Websites">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SGit on Sovereign Websites">
-<meta name="twitter:description" content="SGit and sovereign websites: how sgit vaults keep a site's files, and the film made by an agentic cell that explains SGit, published here.">
+<meta name="twitter:description" content="What SGit is, its primitives, how it compares with Git, the workflows we run on it every day, and the films that explain it.">
 <meta name="twitter:image" content="https://sgit.platform.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://sgit.platform.sovereignweb.site/">
 <style>
@@ -60,6 +60,9 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
 pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
 code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:0 0 1.2rem}th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}th{color:var(--fg)}td{color:var(--muted)}.wrap{overflow-x:auto}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin:1rem 0}.card{border:1px solid var(--line);border-radius:8px;padding:1rem}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}.card p{font-size:.95rem}.tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+main{max-width:52rem}
 @media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
 </style>
 </head>
@@ -85,21 +88,34 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 <header class="top">
   <a class="name" href="/">SGit on Sovereign Websites</a>
   <nav class="own" aria-label="This site">
-    <a href="/start/">Start here</a>
-    <a href="/agents/">Use with your AI</a>
+    <a href="/primitives/">Primitives</a>
+    <a href="/sgit-and-git/">SGit and Git</a>
+    <a href="/workflows/">Workflows</a>
+    <a href="/films/">Films</a>
   </nav>
 </header>
 <main id="main">
 <div class="mark">sgit.platform.sovereignweb.site</div>
-<h1>SGit on Sovereign Websites</h1>
-<p>SGit and sovereign websites: how sgit vaults keep a site's files, and the film made by an agentic cell that explains SGit, published here.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<h1>SGit: git for encrypted vaults</h1>
+<p>SGit lets you clone, commit, branch, diff and merge a folder of files, like git. The difference: every file, folder name, commit message and branch name is encrypted on your own machine before it leaves. The server stores only ciphertext under opaque ids. It never sees what it holds.</p>
+<p>It is the foundation of the vault in this estate: every agent here installs it, keeps its memory in it, receives its mail through it and hands over keys and big files with it. It is open source (Apache-2.0), installed with <code>pip install sgit-ai</code>, in beta, and runs production work every day.</p>
+<h2>Start with</h2>
+<div class="cards">
+<div class="card"><span class="tag">Primitives</span><h3><a href="/primitives/">Vaults, keys, versions, sealing, lanes</a></h3><p>The few ideas everything else is built from, each in plain words.</p></div>
+<div class="card"><span class="tag">Compare</span><h3><a href="/sgit-and-git/">SGit and Git, side by side</a></h3><p>What each stores, who can read it, how it syncs and what it is for. Where Git wins comes first.</p></div>
+<div class="card"><span class="tag">Workflows</span><h3><a href="/workflows/">How we use vaults today</a></h3><p>Agent memory, sealed hand-overs, an inbox per agent, big files, devices, publishing websites.</p></div>
+<div class="card"><span class="tag">Films</span><h3><a href="/films/">The SGit films</a></h3><p>A series made by an agentic cell: "What SGit is", then one film per workflow.</p></div>
+</div>
+<h2>The reference</h2>
+<p>This site explains and shows. The documentation, the commands and the honest edges live at <a href="https://sgit.ai/">sgit.ai</a>, and this site links to it rather than copying it. Every fact here names its <a href="/sources/">source</a> and the date it was read.</p>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>
   <a href="/agents/">Use with your AI</a>
   <a href="/admin/">How this site was made</a>
   <a href="/policy/">How this site is governed</a>
+  <a href="/upgrades/">Upgrades</a>
+  <a href="/sources/">Sources</a>
 </nav>
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Platform__SGit">github.com/SovereignWebsite/Site__Platform__SGit</a>.</footer>
 </main>
