@@ -1,0 +1,17 @@
+{
+  "agent": "c.sgit@AgentiCCells.dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwCwsypjxF5oCMCsgGd",
+  "status": "active",
+  "fingerprint": "sha256:46dcf3611bde6759",
+  "signing_fingerprint": "sha256:6b556cc609a87124",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGWEOuPy2TYAao//YmOUYABXusUSKqBRwgyWyiq+pFFiB6dEYn6lniKW5OWs54Ipu2F/8EBBd0r5fpiYvrcILRk=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAtu1UwiWpLC+7rCuJj6JN\nAEXumV3qbNX5RmtNqUiALAIsZbDprStsYm9FTRbKY1ldC7sQhbsHQlbmpeEck4R7\nWHuacqOLR2MrqNq6koJRlUbSLQhZOcp6aKQxwevbNZD3X7jcuHQGTkiznaNegnj9\n2YZoXnB/ZjJYv6ca1SJym9QA6xn+KM5yhIaHDUm//Qbl4HCsd5VwRj6BOygcuxQr\nro4riTsoAnJ0cnK60ZfqGedAZR6Fycu5bZv0DdobsFbHDDar85Ypv2FLr68VK3Uu\nH3QFEgCC0duawNNU79oBbOwipwiD7EbbLuqShR27vjTE8VCotEXJIBr94K9Rr5dC\nwTawXAHgIhPqfmQtBtYrrAgvERT/J9/6DTJG1AkSGnsRsD6y67AGAWTzo9i46vOB\n4J9c0wApjkwupBQBlJ/yFBkRhW8FKqXTK3z8Sqs5U2DPbQhbX+CfjqZNplB/NlcQ\nhaKA7IiBo8dDz1Q3AVYiKw1n00na77BwTdctGaVn4ug5ZqJhgTIBOLLpytqYGnR1\njT6t2YhHFl5IQ8LNsZ5Wwa3ERqmmjSjRp7rqTRg3RJ/Te5nEattiCQvZFluwfjdS\nxY37maR4Zs2K73PQlWXpHkxADcu63iGffE7pn/SizTREm7CgrL9yaxugniyqgWgk\nc61qQH9MpQX/jewKlxAisU0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZYQ64/LZNgBqj/9iY5RgAFe6xRIq\noFHCDJbKKr6kUWIHp0RifqWeIpbk5azngim7YX/wQEF3Svl+mJi+twgtGQ==\n-----END PUBLIC KEY-----\n",
+    "label": "c-sgit-sovereignwebsite",
+    "fingerprint": "sha256:46dcf3611bde6759",
+    "signing_fingerprint": "sha256:6b556cc609a87124"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
